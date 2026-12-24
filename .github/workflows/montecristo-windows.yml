@@ -91,10 +91,14 @@ jobs:
           PY
 
       - name: Build and verify upstream application
-        run: >
-          mvn --batch-mode --no-transfer-progress
-          --file portfolio-app/pom.xml
-          clean verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn --batch-mode --no-transfer-progress --file portfolio-app/pom.xml clean verify 2>&1 | tee "$RUNNER_TEMP/meridian-build.log"
+          if grep -Fq '[IconExe] Error' "$RUNNER_TEMP/meridian-build.log"; then
+            echo '::error::Eclipse failed to replace the Windows launcher icon.'
+            exit 1
+          fi
 
       - name: Assemble unsigned Windows x64 distribution
         shell: bash
@@ -104,10 +108,12 @@ jobs:
           from pathlib import Path
           import zipfile
           root = Path('portfolio-product/target/products/name.abuchen.portfolio.product/win32/win32/x86_64')
-          executables = list(root.rglob('PortfolioPerformance.exe'))
+          executables = list(root.rglob('MontecristoCapital.exe'))
           if len(executables) != 1:
               raise SystemExit(f'Expected exactly one Windows executable under {root}; found {executables}')
           app = executables[0].parent
+          if not (app / 'MontecristoCapital.ini').is_file():
+              raise SystemExit('Product is missing MontecristoCapital.ini')
           if not (app / 'plugins').is_dir():
               raise SystemExit('Product is missing its plugins directory')
           out = Path('artifacts')

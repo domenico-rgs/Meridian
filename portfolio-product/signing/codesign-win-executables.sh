@@ -18,10 +18,10 @@ if [ -z "$ALIAS" ]; then
   exit 1
 fi
 
-echo "Signing all PortfolioPerformance.exe files recursively..."
+echo "Signing all MontecristoCapital.exe files recursively..."
 
-# Find and process each PortfolioPerformance executable
-find . -type f -name 'PortfolioPerformance.exe' | while read -r EXECUTABLE; do
+# Find and process each MontecristoCapital executable
+find . -type f -name 'MontecristoCapital.exe' | while read -r EXECUTABLE; do
   echo "Processing: $EXECUTABLE"
 
   # Remove existing signature
@@ -38,7 +38,7 @@ find . -type f -name 'PortfolioPerformance.exe' | while read -r EXECUTABLE; do
     --storepass "$STOREPASS" \
     --alias "$ALIAS" \
     --tsaurl "$TSAURL" \
-    --name "Portfolio Performance" \
+    --name "Montecristo Capital" \
     --url https://www.portfolio-performance.info \
     "$EXECUTABLE"
 

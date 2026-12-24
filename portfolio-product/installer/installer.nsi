@@ -1,11 +1,11 @@
 # Windows installer definition for an Eclipse based application
 
 # required (if not uncomment below) input parameters:
-!define APPNAME "Portfolio Performance"
-!define EXECUTABLENAME "PortfolioPerformance"
-!define APPEXE "PortfolioPerformance.exe"
-!define APPINI "PortfolioPerformance.ini"
-!define FOLDER_NAME "PortfolioPerformance"
+!define APPNAME "Montecristo Capital"
+!define EXECUTABLENAME "MontecristoCapital"
+!define APPEXE "MontecristoCapital.exe"
+!define APPINI "MontecristoCapital.ini"
+!define FOLDER_NAME "MontecristoCapital"
 !define INPUT_DIR "..\target\products\name.abuchen.portfolio.distro.product\win32\win32\x86_64\portfolio"
 !define INSTDIR "$LOCALAPPDATA\Programs\${FOLDER_NAME}"
 !define INSTALLSIZE 177818 # size (in kB)

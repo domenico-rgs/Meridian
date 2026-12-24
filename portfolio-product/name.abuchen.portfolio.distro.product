@@ -20,7 +20,7 @@
 
    <splash
       location="name.abuchen.portfolio.ui" />
-   <launcher name="PortfolioPerformance">
+   <launcher name="MontecristoCapital">
       <linux icon="icons/icon.xpm"/>
       <macosx icon="icons/pp.icns"/>
       <win useIco="true">
