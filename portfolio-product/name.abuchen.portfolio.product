@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
 
-<product name="Portfolio Performance" uid="name.abuchen.portfolio.product" id="name.abuchen.portfolio.bootstrap.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="0.91.0" type="features" includeLaunchers="true" autoIncludeRequirements="true">
+<product name="Montecristo Capital" uid="name.abuchen.portfolio.product" id="name.abuchen.portfolio.bootstrap.product" application="org.eclipse.e4.ui.workbench.swt.E4Application" version="0.91.0" type="features" includeLaunchers="true" autoIncludeRequirements="true">
 
 
    <configIni use="default">
@@ -73,9 +73,9 @@
       <plugin id="org.eclipse.equinox.simpleconfigurator" autoStart="true" startLevel="1" />
       <plugin id="org.apache.aries.spifly.dynamic.bundle" autoStart="true" startLevel="2" />
       <plugin id="org.eclipse.osgi" autoStart="true" startLevel="-1" />
-      <property name="osgi.instance.area.default" value="$LOCALAPPDATA$/PortfolioPerformance/workspace" os="win32" />
-      <property name="osgi.instance.area.default" value="@user.home/Library/Application Support/name.abuchen.portfolio.product/workspace" os="macosx" />
-      <property name="osgi.instance.area.default" value="@user.home/.PortfolioPerformance/workspace" os="linux" />
+      <property name="osgi.instance.area.default" value="$LOCALAPPDATA$/MontecristoCapital/workspace" os="win32" />
+      <property name="osgi.instance.area.default" value="@user.home/Library/Application Support/MontecristoCapital/workspace" os="macosx" />
+      <property name="osgi.instance.area.default" value="@user.home/.MontecristoCapital/workspace" os="linux" />
       <property name="osgi.requiredJavaVersion" value="21" />
       <property name="org.eclipse.update.reconcile" value="false" />
       <property name="eclipse.buildId" value="${unqualifiedVersion}.${buildQualifier}" />

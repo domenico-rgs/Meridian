@@ -1,0 +1,113 @@
+/* BEGIN MONTECRISTO CAPITAL EDITION
+ * Native Portfolio Performance SWT styles. Use the Dark theme.
+ * Palette: carbon, brass gold, slate blue, jade, coral.
+ */
+.MPart .sidebar,
+.MPart .sidebar Label {
+    color: #E1E4E8;
+    background-color: #14181E;
+    selection-color: #F7DFA3;
+    selection-background-color: #343025;
+}
+.MPart .sidebarBorder { background-color: #090C10; }
+.MPartStack { swt-unselected-hot-tab-color-background: #303842; }
+.MPartStack.active { swt-selected-tab-highlight: #C9A04E; }
+.tooltip, .tooltip Label, .tooltip Composite, .tooltip Text {
+    color: #F2F4F7;
+    background-color: #333C46;
+}
+.hoverbutton Shell, Composite.hoverbutton, .hoverbutton ImageHyperlink {
+    background-color: #202630;
+}
+.chart {
+    background-color: #202630;
+    axis-color: #AEB9C7;
+    grid-color: #3A4652;
+    highlight-color: #F0D294;
+    measurement-color: #E8BF69;
+}
+CustomColors {
+    default-foreground: #E7EBF0;
+    default-background: #202630;
+    chip-background: #475361;
+    warning-foreground: #F5C779;
+    warning-background: #594526;
+    red-background: #632C34;
+    green-background: #24543F;
+    red-foreground: #F58C91;
+    green-foreground: #83D3A9;
+    gray-foreground: #A0AABA;
+    hyperlink: #8CBCE8;
+}
+ValueColorScheme.standard {
+    positive-foreground: #83D3A9;
+    negative-foreground: #F58C91;
+}
+SecuritiesChart {
+    quote-color: #E3C17B;
+    quote-area-positive-color: #6FB89B;
+    quote-area-negative-color: #CE6262;
+    purchase-event-color: #83D3A9;
+    sale-event-color: #F58C91;
+    dividend-event-color: #B49BD8;
+    extreme-marker-high-color: #83D3A9;
+    extreme-marker-low-color: #F58C91;
+    shares-held-color: #E3C17B;
+    fifo-purchase-price-color: #88A8D0;
+    moving-average-purchase-price-color: #A995CB;
+}
+PortfolioBalanceChart {
+    invested-capital-color: #88A8D0;
+    absolute-delta-color: #E3C17B;
+    delta-area-positive-color: #6FB89B;
+    delta-area-negative-color: #CE6262;
+    taxes-accumulated-color: #F58C91;
+    fees-accumulated-color: #A0AABA;
+    totals-color: #E3C17B;
+}
+DataSeries {
+    totals-color: #E3C17B;
+    invested-capital-color: #88A8D0;
+    absolute-invested-capital-color: #88A8D0;
+    transferals-color: #A0AABA;
+    transferals-accumulated-color: #A0AABA;
+    taxes-color: #F58C91;
+    taxes-accumulated-color: #F58C91;
+    absolute-delta-color: #E3C17B;
+    absolute-delta-all-record-color: #E3C17B;
+    dividends-color: #B49BD8;
+    dividends-accumulated-color: #B49BD8;
+    interest-color: #83D3A9;
+    interest-accumulated-color: #83D3A9;
+    interest-charge-color: #F58C91;
+    interest-charge-accumulated-color: #F58C91;
+    earnings-color: #83D3A9;
+    earnings-accumulated-color: #83D3A9;
+    fees-color: #A0AABA;
+    fees-accumulated-color: #A0AABA;
+    performance-entire-portfolio-color: #E3C17B;
+    performance-positive-color: #83D3A9;
+    performance-negative-color: #F58C91;
+}
+ColorPalette {
+    color-0: #C9A04E;
+    color-1: #5599CC;
+    color-2: #6FB89B;
+    color-3: #A995CB;
+    color-4: #A0AABA;
+    color-5: #DA9A72;
+    color-6: #65B9BE;
+    color-7: #D7C48A;
+    color-8: #8299D5;
+    color-9: #BD859C;
+    color-10: #90B678;
+    color-11: #CE6262;
+    color-12: #8E847A;
+    color-13: #A4C1D0;
+    color-14: #B5A887;
+}
+.heading1 { color: #E3C17B; font-size: 13px; font-weight: bold; }
+.heading2 { color: #C6D0DD; font-weight: bold; }
+.kpi { font-size: 22px; font-weight: normal; }
+.datapoint { font-size: 10px; }
+/* END MONTECRISTO CAPITAL EDITION */

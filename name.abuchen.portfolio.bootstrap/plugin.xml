@@ -7,14 +7,14 @@
          point="org.eclipse.core.runtime.products">
       <product
             application="org.eclipse.e4.ui.workbench.swt.E4Application"
-            name="Portfolio Performance">
+            name="Montecristo Capital">
          <property
                name="appName"
-               value="Portfolio Performance">
+               value="Montecristo Capital">
          </property>
          <property
                name="cssTheme"
-               value="name.abuchen.portfolio.light">
+               value="name.abuchen.portfolio.dark">
          </property>
          <property
                name="lifeCycleURI"
