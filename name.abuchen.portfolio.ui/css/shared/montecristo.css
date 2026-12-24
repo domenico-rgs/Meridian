@@ -89,6 +89,8 @@ CustomColors {
 ValueColorScheme.standard {
     positive-foreground: #83D3A9;
     negative-foreground: #F58C91;
+    up-arrow: "meridian/return_up.svg";
+    down-arrow: "meridian/return_down.svg";
 }
 SecuritiesChart {
     quote-color: #E3C17B;

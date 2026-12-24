@@ -34,89 +34,89 @@ public enum Images
 
     // model items
 
-    SECURITY("security.png"), //$NON-NLS-1$
-    SECURITY_RETIRED("watchlist.png"), //$NON-NLS-1$
-    ACCOUNT("account.png"), //$NON-NLS-1$
-    PORTFOLIO("portfolio.png"), //$NON-NLS-1$
-    GROUPEDACCOUNTS("groupedaccounts.svg"), //$NON-NLS-1$
-    GROUPEDACCOUNTS_ON("groupedaccounts_on.svg"), //$NON-NLS-1$
-    WATCHLIST("watchlist.png"), //$NON-NLS-1$
-    INVESTMENTPLAN("investmentplan.png"), //$NON-NLS-1$
-    NOTE("note.png"), //$NON-NLS-1$
-    BOOKMARK("bookmark.png"), //$NON-NLS-1$
-    BOOKMARK_OPEN("bookmark_open.png"), //$NON-NLS-1$
+    SECURITY("meridian/security.svg"), //$NON-NLS-1$
+    SECURITY_RETIRED("meridian/security_retired.svg"), //$NON-NLS-1$
+    ACCOUNT("meridian/account.svg"), //$NON-NLS-1$
+    PORTFOLIO("meridian/portfolio.svg"), //$NON-NLS-1$
+    GROUPEDACCOUNTS("meridian/groupedaccounts.svg"), //$NON-NLS-1$
+    GROUPEDACCOUNTS_ON("meridian/groupedaccounts_on.svg"), //$NON-NLS-1$
+    WATCHLIST("meridian/watchlist.svg"), //$NON-NLS-1$
+    INVESTMENTPLAN("meridian/investmentplan.svg"), //$NON-NLS-1$
+    NOTE("meridian/note.svg"), //$NON-NLS-1$
+    BOOKMARK("meridian/bookmark.svg"), //$NON-NLS-1$
+    BOOKMARK_OPEN("meridian/bookmark_open.svg"), //$NON-NLS-1$
 
     // tool bar
 
-    PLUS("plus.png"), //$NON-NLS-1$
-    CONFIG("config.svg"), //$NON-NLS-1$
-    EXPORT("export.svg"), //$NON-NLS-1$
-    SAVE("save.png"), //$NON-NLS-1$
-    FILTER_ON("filter_on.svg"), //$NON-NLS-1$
-    FILTER_OFF("filter_off.svg"), //$NON-NLS-1$
-    CALENDAR_ON("calendar_on.svg"), //$NON-NLS-1$
-    CALENDAR_OFF("calendar_off.svg"), //$NON-NLS-1$
-    CLOCK("clock.png"), //$NON-NLS-1$
-    MEASUREMENT_ON("measurement_on.png"), //$NON-NLS-1$
-    MEASUREMENT_OFF("measurement_off.png"), //$NON-NLS-1$
-    CROSSHAIR_ON("crosshair_on.png"), //$NON-NLS-1$
-    CROSSHAIR_OFF("crosshair_off.png"), //$NON-NLS-1$
+    PLUS("meridian/plus.svg"), //$NON-NLS-1$
+    CONFIG("meridian/config.svg"), //$NON-NLS-1$
+    EXPORT("meridian/export.svg"), //$NON-NLS-1$
+    SAVE("meridian/save.svg"), //$NON-NLS-1$
+    FILTER_ON("meridian/filter_on.svg"), //$NON-NLS-1$
+    FILTER_OFF("meridian/filter_off.svg"), //$NON-NLS-1$
+    CALENDAR_ON("meridian/calendar_on.svg"), //$NON-NLS-1$
+    CALENDAR_OFF("meridian/calendar_off.svg"), //$NON-NLS-1$
+    CLOCK("meridian/clock.svg"), //$NON-NLS-1$
+    MEASUREMENT_ON("meridian/measurement_on.svg"), //$NON-NLS-1$
+    MEASUREMENT_OFF("meridian/measurement_off.svg"), //$NON-NLS-1$
+    CROSSHAIR_ON("meridian/crosshair_on.svg"), //$NON-NLS-1$
+    CROSSHAIR_OFF("meridian/crosshair_off.svg"), //$NON-NLS-1$
 
     // views
 
-    VIEW_TABLE("view_table.png"), //$NON-NLS-1$
-    VIEW_TREEMAP("view_treemap.png"), //$NON-NLS-1$
-    VIEW_PIECHART("view_piechart.png"), //$NON-NLS-1$
-    VIEW_DONUT("view_donut.png"), //$NON-NLS-1$
-    VIEW_REBALANCING("view_rebalancing.png"), //$NON-NLS-1$
-    VIEW_STACKEDCHART("view_stackedchart_percentage.png"), //$NON-NLS-1$
-    VIEW_STACKEDCHART_ACTUALVALUE("view_stackedchart.png"), //$NON-NLS-1$
-    VIEW_BARCHART("view_barchart.png"), //$NON-NLS-1$
-    VIEW_LINECHART("view_linechart.png"), //$NON-NLS-1$
+    VIEW_TABLE("meridian/view_table.svg"), //$NON-NLS-1$
+    VIEW_TREEMAP("meridian/view_treemap.svg"), //$NON-NLS-1$
+    VIEW_PIECHART("meridian/view_piechart.svg"), //$NON-NLS-1$
+    VIEW_DONUT("meridian/view_donut.svg"), //$NON-NLS-1$
+    VIEW_REBALANCING("meridian/view_rebalancing.svg"), //$NON-NLS-1$
+    VIEW_STACKEDCHART("meridian/view_stackedchart.svg"), //$NON-NLS-1$
+    VIEW_STACKEDCHART_ACTUALVALUE("meridian/view_stackedchart_actualvalue.svg"), //$NON-NLS-1$
+    VIEW_BARCHART("meridian/view_barchart.svg"), //$NON-NLS-1$
+    VIEW_LINECHART("meridian/view_linechart.svg"), //$NON-NLS-1$
 
-    CHECK("check.png"), //$NON-NLS-1$
-    EDIT("edit.svg"), //$NON-NLS-1$
-    XMARK("xmark.png"), //$NON-NLS-1$
-    QUICKFIX("quickfix.png"), //$NON-NLS-1$
-    ADD("add.png"), //$NON-NLS-1$
-    REMOVE("remove.png"), //$NON-NLS-1$
-    TRASH("trash.svg"), //$NON-NLS-1$
-    NEXT("next.png"), //$NON-NLS-1$
-    PREVIOUS("previous.png"), //$NON-NLS-1$
-    CHEVRON("chevron.png"), //$NON-NLS-1$
-    DOT_HORIZONAL("dot_horizontal.png"), //$NON-NLS-1$
-    INTERVAL("interval.png"), //$NON-NLS-1$
-    NEW_TRANSACTION("new_transaction.png"), //$NON-NLS-1$
-    INVERT_EXCHANGE_RATE("invert_exchange_rate.png"), //$NON-NLS-1$
-    IMPORT_FILE("import_file.png"), //$NON-NLS-1$
-    EXPORT_FILE("export_file.png"), //$NON-NLS-1$
+    CHECK("meridian/check.svg"), //$NON-NLS-1$
+    EDIT("meridian/edit.svg"), //$NON-NLS-1$
+    XMARK("meridian/xmark.svg"), //$NON-NLS-1$
+    QUICKFIX("meridian/quickfix.svg"), //$NON-NLS-1$
+    ADD("meridian/add.svg"), //$NON-NLS-1$
+    REMOVE("meridian/remove.svg"), //$NON-NLS-1$
+    TRASH("meridian/trash.svg"), //$NON-NLS-1$
+    NEXT("meridian/next.svg"), //$NON-NLS-1$
+    PREVIOUS("meridian/previous.svg"), //$NON-NLS-1$
+    CHEVRON("meridian/chevron.svg"), //$NON-NLS-1$
+    DOT_HORIZONAL("meridian/dot_horizonal.svg"), //$NON-NLS-1$
+    INTERVAL("meridian/interval.svg"), //$NON-NLS-1$
+    NEW_TRANSACTION("meridian/new_transaction.svg"), //$NON-NLS-1$
+    INVERT_EXCHANGE_RATE("meridian/invert_exchange_rate.svg"), //$NON-NLS-1$
+    IMPORT_FILE("meridian/import_file.svg"), //$NON-NLS-1$
+    EXPORT_FILE("meridian/export_file.svg"), //$NON-NLS-1$
 
-    CATEGORY("category.png"), //$NON-NLS-1$
-    UNASSIGNED_CATEGORY("unassigned.png"), //$NON-NLS-1$
+    CATEGORY("meridian/category.svg"), //$NON-NLS-1$
+    UNASSIGNED_CATEGORY("meridian/unassigned_category.svg"), //$NON-NLS-1$
 
-    VIEW("view.png"), //$NON-NLS-1$
-    VIEW_SELECTED("view_selected.png"), //$NON-NLS-1$
-    VIEW_PLUS("view_plus.png"), //$NON-NLS-1$
-    VIEW_SHARE("view_share.png"), //$NON-NLS-1$
+    VIEW("meridian/view.svg"), //$NON-NLS-1$
+    VIEW_SELECTED("meridian/view_selected.svg"), //$NON-NLS-1$
+    VIEW_PLUS("meridian/view_plus.svg"), //$NON-NLS-1$
+    VIEW_SHARE("meridian/view_share.svg"), //$NON-NLS-1$
 
-    TEXT("text.png"), //$NON-NLS-1$
+    TEXT("meridian/text.svg"), //$NON-NLS-1$
 
-    OK("ok.png"), //$NON-NLS-1$
-    ERROR("error.png"), //$NON-NLS-1$
-    WARNING("warning.png"), //$NON-NLS-1$
-    INFO("info.png"), //$NON-NLS-1$
-    ONLINE("online.png"), //$NON-NLS-1$
-    ERROR_NOTICE("error_notice.png"), //$NON-NLS-1$
+    OK("meridian/ok.svg"), //$NON-NLS-1$
+    ERROR("meridian/error.svg"), //$NON-NLS-1$
+    WARNING("meridian/warning.svg"), //$NON-NLS-1$
+    INFO("meridian/info.svg"), //$NON-NLS-1$
+    ONLINE("meridian/online.svg"), //$NON-NLS-1$
+    ERROR_NOTICE("meridian/error_notice.svg"), //$NON-NLS-1$
 
-    VISIBLE("visible.png"), //$NON-NLS-1$
-    HIDDEN("hidden.png"), //$NON-NLS-1$
+    VISIBLE("meridian/visible.svg"), //$NON-NLS-1$
+    HIDDEN("meridian/hidden.svg"), //$NON-NLS-1$
 
-    CIRCLE_CHECK("circle_check.svg"), //$NON-NLS-1$
-    CIRCLE_SLASH("circle_slash.svg"), //$NON-NLS-1$
-    CIRCLE_X_MARK("circle_x_mark.svg"), //$NON-NLS-1$
-    CIRCLE_CHECK_FILLED("circle_check_filled.svg"), //$NON-NLS-1$
-    CIRCLE_SLASH_FILLED("circle_slash_filled.svg"), //$NON-NLS-1$
-    CIRCLE_X_MARK_FILLED("circle_x_mark_filled.svg"), //$NON-NLS-1$
+    CIRCLE_CHECK("meridian/circle_check.svg"), //$NON-NLS-1$
+    CIRCLE_SLASH("meridian/circle_slash.svg"), //$NON-NLS-1$
+    CIRCLE_X_MARK("meridian/circle_x_mark.svg"), //$NON-NLS-1$
+    CIRCLE_CHECK_FILLED("meridian/circle_check_filled.svg"), //$NON-NLS-1$
+    CIRCLE_SLASH_FILLED("meridian/circle_slash_filled.svg"), //$NON-NLS-1$
+    CIRCLE_X_MARK_FILLED("meridian/circle_x_mark_filled.svg"), //$NON-NLS-1$
 
     // 3rd party logos
 
