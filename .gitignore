@@ -11,3 +11,6 @@ workspace
 *.ipr
 
 .claude/settings.local.json
+
+# Local, provider-authorized OAuth configuration for the desktop client
+/name.abuchen.portfolio/src/name/abuchen/portfolio/oauth/impl/config.json

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'domenico-rgs/montecristo-capital'
+    if: github.repository == 'domenico-rgs/Meridian'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -39,6 +39,56 @@ jobs:
           key: ${{ runner.os }}-montecristo-maven-${{ hashFiles('**/pom.xml', '**/*.target') }}
           restore-keys: |
             ${{ runner.os }}-montecristo-maven-
+
+      - name: Configure authorized OAuth client
+        shell: bash
+        env:
+          MERIDIAN_OAUTH_CONFIG: ${{ secrets.MERIDIAN_OAUTH_CONFIG }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          raw = os.environ.get('MERIDIAN_OAUTH_CONFIG', '')
+          if not raw.strip():
+              print('OAuth client not configured; building without the built-in quote provider login.')
+              raise SystemExit(0)
+
+          try:
+              config = json.loads(raw)
+          except (TypeError, ValueError):
+              raise SystemExit('MERIDIAN_OAUTH_CONFIG must be valid JSON.') from None
+
+          required = {
+              'clientId', 'baseUrl', 'authEndpoint', 'tokenEndpoint',
+              'revocationEndpoint', 'authScope', 'apiResource'
+          }
+          if (not isinstance(config, dict) or set(config) != required
+                  or any(not isinstance(value, str) or not value.strip()
+                         for value in config.values())):
+              raise SystemExit('MERIDIAN_OAUTH_CONFIG must contain the seven public OAuth configuration fields only.')
+
+          base = urlparse(config['baseUrl'])
+          if (base.scheme != 'https' or not base.hostname or base.username
+                  or base.password or base.query or base.fragment):
+              raise SystemExit('OAuth baseUrl must be an HTTPS URL without credentials, query, or fragment.')
+
+          for key in ('authEndpoint', 'tokenEndpoint', 'revocationEndpoint'):
+              endpoint = config[key]
+              relative = urlparse(endpoint)
+              combined = urlparse(config['baseUrl'] + endpoint)
+              if (relative.scheme or relative.netloc or relative.query or relative.fragment
+                      or endpoint.startswith('//') or combined.scheme != base.scheme
+                      or combined.netloc != base.netloc or not combined.path.startswith('/')):
+                  raise SystemExit('OAuth endpoints must resolve to paths on the configured HTTPS server.')
+
+          target = Path('name.abuchen.portfolio/src/name/abuchen/portfolio/oauth/impl/config.json')
+          target.write_bytes(raw.encode('utf-8'))
+          print('Authorized public OAuth client configuration included.')
+          PY
 
       - name: Build and verify upstream application
         run: >
