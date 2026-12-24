@@ -233,6 +233,10 @@ public abstract class AbstractFinanceView
         viewToolBar.update(false);
         actionToolBar.update(false);
 
+        // The contribution items only exist after the managers have updated.
+        stylingEngine.style(viewToolBar.getControl());
+        stylingEngine.style(actionToolBar.getControl());
+
         notifyViewCreationCompleted();
     }
 

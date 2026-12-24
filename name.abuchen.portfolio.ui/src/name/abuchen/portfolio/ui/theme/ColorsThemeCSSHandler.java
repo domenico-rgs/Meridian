@@ -3,6 +3,8 @@ package name.abuchen.portfolio.ui.theme;
 import org.eclipse.e4.ui.css.core.dom.properties.ICSSPropertyHandler;
 import org.eclipse.e4.ui.css.core.engine.CSSEngine;
 import org.eclipse.e4.ui.css.swt.helpers.CSSSWTColorHelper;
+import org.eclipse.swt.SWT;
+import org.eclipse.swt.widgets.Display;
 import org.w3c.dom.css.CSSPrimitiveValue;
 import org.w3c.dom.css.CSSValue;
 
@@ -24,9 +26,11 @@ public class ColorsThemeCSSHandler implements ICSSPropertyHandler
         {
             case "default-foreground": //$NON-NLS-1$
                 theme.setDefaultForeground(CSSSWTColorHelper.getRGBA(value));
+                updateWindowsMenuBar(theme);
                 return true;
             case "default-background": //$NON-NLS-1$
                 theme.setDefaultBackground(CSSSWTColorHelper.getRGBA(value));
+                updateWindowsMenuBar(theme);
                 return true;
             case "chip-background": //$NON-NLS-1$
                 theme.setChipBackground(CSSSWTColorHelper.getRGBA(value));
@@ -78,6 +82,31 @@ public class ColorsThemeCSSHandler implements ICSSPropertyHandler
             default:
                 return false;
         }
+    }
+
+    private void updateWindowsMenuBar(Colors.Theme theme)
+    {
+        if (!"win32".equals(SWT.getPlatform())) //$NON-NLS-1$
+            return;
+
+        var display = Display.getCurrent();
+        if (display == null)
+            return;
+
+        // Native menu bars are not CSS widgets. Apply the finalized theme on
+        // the UI thread after Eclipse has finished its own theme update.
+        display.asyncExec(() -> {
+            if (display.isDisposed())
+                return;
+
+            var background = theme.defaultBackground();
+            boolean dark = Colors.WHITE.equals(Colors.getTextColor(background));
+            display.setData("org.eclipse.swt.internal.win32.menuBarBackgroundColor", dark ? background : null); //$NON-NLS-1$
+            display.setData("org.eclipse.swt.internal.win32.menuBarForegroundColor", //$NON-NLS-1$
+                            dark ? theme.defaultForeground() : null);
+            display.setData("org.eclipse.swt.internal.win32.menuBarBorderColor", //$NON-NLS-1$
+                            dark ? Colors.getColor(48, 56, 66) : null);
+        });
     }
 
     private String getText(CSSValue value)

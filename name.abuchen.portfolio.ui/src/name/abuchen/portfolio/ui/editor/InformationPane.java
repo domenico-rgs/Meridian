@@ -146,6 +146,7 @@ public class InformationPane
         }
 
         toolBarPaneSelection.update(true);
+        stylingEngine.style(toolBarPaneSelection.getControl());
 
         Control firstControl = null;
         if (!pages.isEmpty())
@@ -159,6 +160,7 @@ public class InformationPane
 
             firstPage.addButtons(toolBarPaneControls);
             toolBarPaneControls.update(true);
+            stylingEngine.style(toolBarPaneControls.getControl());
         }
         else
         {
@@ -205,6 +207,7 @@ public class InformationPane
             toolBarPaneControls.removeAll();
             page.addButtons(toolBarPaneControls);
             toolBarPaneControls.update(true);
+            stylingEngine.style(toolBarPaneControls.getControl());
         }
 
         for (IContributionItem item : toolBarPaneSelection.getItems())

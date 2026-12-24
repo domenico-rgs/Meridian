@@ -276,4 +276,31 @@ CTabFolder Canvas,
     background-color: #202630;
 }
 
+/* ToolItems are separate SWT widgets; the Eclipse Windows theme resets their
+ * background independently of the toolbar. Explicitly style both layers.
+ */
+.MPart ToolBar,
+.MPartStack .MPart ToolBar,
+.MPartStack.active .MPart ToolBar,
+.MPart ToolBar ToolItem,
+.MPartStack .MPart ToolBar ToolItem,
+.MPartStack.active .MPart ToolBar ToolItem {
+    background-color: #14181E;
+    color: #E1E4E8;
+}
+.MPart .heading2,
+.MPartStack .MPart .heading2,
+.MPartStack.active .MPart .heading2 {
+    background-color: #14181E;
+    color: #C6D0DD;
+}
+.MPart ToolBar Text,
+.MPart ToolBar Text[style~='SWT.SEARCH'],
+.MPartStack .MPart ToolBar Text,
+.MPartStack.active .MPart ToolBar Text,
+.MPartStack.active .MPart Text[style~='SWT.SEARCH'] {
+    background-color: #202630;
+    color: #E1E4E8;
+}
+
 /* END MONTECRISTO CAPITAL EDITION */
