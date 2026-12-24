@@ -207,16 +207,16 @@ enum SidebarIcon
                     gc.drawArc(x + 2, y + 2, 11, 11, 35, 285);
                     poly(gc, x, y, 14, 2, 14, 7, 9, 7);
                 }
-                case GENERIC -> {
-                    rect(gc, x, y, 3, 2, 10, 12);
-                    poly(gc, x, y, 5, 5, 11, 5);
-                    poly(gc, x, y, 5, 8, 11, 8);
-                    poly(gc, x, y, 5, 11, 9, 11);
-                }
                 case ADD -> {
                     oval(gc, x, y, 1, 1, 13, 13);
                     poly(gc, x, y, 4, 7, 11, 7);
                     poly(gc, x, y, 7, 4, 7, 11);
+                }
+                default -> {
+                    rect(gc, x, y, 3, 2, 10, 12);
+                    poly(gc, x, y, 5, 5, 11, 5);
+                    poly(gc, x, y, 5, 8, 11, 8);
+                    poly(gc, x, y, 5, 11, 9, 11);
                 }
             }
         }
