@@ -1,6 +1,6 @@
 body {
-	background-color: #2F2F2F;
-	color: #eeeeee;
+	background-color: #14181E;
+	color: #E1E4E8;
 	font-family: Lucida Grande, Segoe UI, Arial;
 	font-size: 11px;
 	margin: 0px 0px 0px 0px;
@@ -11,19 +11,19 @@ div.tooltip {
 	position: absolute;
 	padding: 2px;
 	font-size: 11px;
-	color: #eeeeee;
-	background-color: #515658;
+	color: #E1E4E8;
+	background-color: #333C46;
 	border: 0px;
 	border-radius: 2px;
 	pointer-events: none;
 }
 
 path {
-  stroke: #15171A;
+  stroke: #303842;
   fill-rule: evenodd;
 }
 
 text {
   cursor: default;
-  fill: #eeeeee;
+  fill: #E1E4E8;
 }
