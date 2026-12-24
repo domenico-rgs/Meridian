@@ -2,6 +2,50 @@
  * Native Portfolio Performance SWT styles. Use the Dark theme.
  * Palette: carbon, brass gold, slate blue, jade, coral.
  */
+/* Unified carbon surface, before component-specific rules below.
+ * Keep controls and chart plots on a slightly raised slate surface.
+ */
+Shell,
+.MWindow,
+.MPart,
+.MPart Composite,
+.MPart ScrolledComposite,
+.MPart Label,
+.MPart StyledLabel,
+.MPart ImageHyperlink,
+.MPart ToolBar,
+.MPart Sash,
+.dashboard,
+.dashboard Composite,
+.dashboard Label,
+.dashboard StyledLabel,
+.dashboard ImageHyperlink {
+    background-color: #14181E;
+}
+.MPart Table,
+.MPart Tree,
+.MPart List {
+    background-color: #14181E;
+    color: #E1E4E8;
+}
+.MPart Text,
+.MPart Combo,
+.MPart CCombo {
+    background-color: #202630;
+    color: #E1E4E8;
+}
+CTabFolder,
+.MPartStack,
+.MPartStack.active {
+    background-color: #14181E;
+    swt-selected-tab-fill: #202630 #202630 100% 100%;
+    swt-unselected-tabs-color: #14181E #14181E 100% 100%;
+    swt-tab-outline: #303842;
+    swt-outer-keyline-color: #303842;
+}
+CTabItem { color: #C6D0DD; }
+CTabItem:selected { color: #F7DFA3; }
+
 .MPart .sidebar,
 .MPart .sidebar Label {
     color: #E1E4E8;
@@ -16,10 +60,13 @@
     color: #F2F4F7;
     background-color: #333C46;
 }
-.hoverbutton Shell, Composite.hoverbutton, .hoverbutton ImageHyperlink {
+.hoverbutton Shell, Composite.hoverbutton, .hoverbutton ImageHyperlink,
+.MPart .hoverbutton, .MPart .hoverbutton ImageHyperlink {
     background-color: #202630;
 }
-.chart {
+.chart,
+.MPart .chart,
+.dashboard .chart {
     background-color: #202630;
     axis-color: #AEB9C7;
     grid-color: #3A4652;
@@ -28,7 +75,7 @@
 }
 CustomColors {
     default-foreground: #E7EBF0;
-    default-background: #202630;
+    default-background: #14181E;
     chip-background: #475361;
     warning-foreground: #F5C779;
     warning-background: #594526;
