@@ -1,0 +1,83 @@
+name: Montecristo Windows build
+
+on:
+  push:
+    branches:
+      - montecristo-edition
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: montecristo-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository == 'domenico-rgs/montecristo-capital'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '21'
+
+      - uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: 3.9.16
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-montecristo-maven-${{ hashFiles('**/pom.xml', '**/*.target') }}
+          restore-keys: |
+            ${{ runner.os }}-montecristo-maven-
+
+      - name: Build and verify upstream application
+        run: >
+          mvn --batch-mode --no-transfer-progress
+          --file portfolio-app/pom.xml
+          clean verify
+
+      - name: Assemble unsigned Windows x64 distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root = Path('portfolio-product/target/products/name.abuchen.portfolio.product/win32/win32/x86_64')
+          executables = list(root.rglob('PortfolioPerformance.exe'))
+          if len(executables) != 1:
+              raise SystemExit(f'Expected exactly one Windows executable under {root}; found {executables}')
+          app = executables[0].parent
+          if not (app / 'plugins').is_dir():
+              raise SystemExit('Product is missing its plugins directory')
+          out = Path('artifacts')
+          out.mkdir(exist_ok=True)
+          archive = out / 'MontecristoCapital-Windows-x64.zip'
+          with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(app.rglob('*')):
+                  if p.is_file():
+                      z.write(p, Path('MontecristoCapital') / p.relative_to(app))
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip() is not None:
+                  raise SystemExit('ZIP integrity check failed')
+          print(f'{archive}: {archive.stat().st_size} bytes')
+          PY
+          sha256sum artifacts/*.zip > artifacts/SHA256SUMS.txt
+
+      - name: Upload Windows x64 build
+        uses: actions/upload-artifact@v7
+        with:
+          name: Montecristo-Capital-Windows-x64-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
