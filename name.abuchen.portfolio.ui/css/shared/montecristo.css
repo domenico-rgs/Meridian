@@ -159,4 +159,121 @@ ColorPalette {
 .heading2 { color: #C6D0DD; font-weight: bold; }
 .kpi { font-size: 22px; font-weight: normal; }
 .datapoint { font-size: 10px; }
+/* Eclipse's active-part and nested-control selectors otherwise win over
+ * the base palette. Match their specificity without changing data colors.
+ */
+ColorDefinition#org-eclipse-ui-workbench-DARK_BACKGROUND {
+    color: #14181E;
+}
+ColorDefinition#org-eclipse-ui-workbench-DARK_FOREGROUND {
+    color: #E1E4E8;
+}
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START,
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_END,
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_START,
+ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_END,
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_START,
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_END {
+    color: #14181E;
+}
+
+Shell Table,
+Shell Tree,
+Shell List,
+.MPartStack Table,
+.MPartStack Tree,
+.MPartStack List,
+.MPartStack.active Table,
+.MPartStack.active Tree,
+.MPartStack.active List,
+.MPartStack .MPart Table,
+.MPartStack .MPart Tree,
+.MPartStack .MPart List,
+.MPartStack.active .MPart Table,
+.MPartStack.active .MPart Tree,
+.MPartStack.active .MPart List,
+.MPart Section Tree,
+.MPart Form Section Tree,
+.MPartStack.active .MPart Form Section Tree {
+    background-color: #14181E;
+    color: #E1E4E8;
+}
+
+Table,
+Tree,
+.MPartStack Table,
+.MPartStack Tree,
+.MPartStack.active Table,
+.MPartStack.active Tree {
+    swt-header-background-color: #202630;
+    swt-header-color: #E1E4E8;
+    swt-lines-visible: false;
+}
+
+.MPart Composite > CLabel,
+.MPart Composite > ToolBar,
+.MPart Composite > * > CLabel,
+.MPart Composite > * > ToolBar,
+.MPartStack .MPart CLabel,
+.MPartStack .MPart ToolBar,
+.MPartStack .MPart PageBook,
+.MPartStack .MPart SashForm,
+.MPartStack .MPart Canvas,
+.MPartStack.active .MPart CLabel,
+.MPartStack.active .MPart ToolBar,
+.MPartStack.active .MPart PageBook,
+.MPartStack.active .MPart SashForm,
+.MPartStack.active .MPart Canvas {
+    background-color: #14181E;
+}
+
+CTabFolder Canvas,
+.MPartStack.active CTabFolder Canvas {
+    background-color: #14181E;
+}
+
+.MPartStack .MPart Text,
+.MPartStack .MPart Combo,
+.MPartStack .MPart CCombo,
+.MPartStack.active .MPart Text,
+.MPartStack.active .MPart Combo,
+.MPartStack.active .MPart CCombo {
+    background-color: #202630;
+    color: #E1E4E8;
+}
+
+.MPartStack .MPart .heading1,
+.MPart .dashboard .heading1 {
+    color: #E3C17B;
+}
+.MPartStack .MPart .heading2,
+.MPart .dashboard .heading2 {
+    color: #C6D0DD;
+}
+
+/* The plot and legend are child controls that can be restyled after
+ * ChartCSSHandler has set their background. Keep the entire chart on slate.
+ */
+.chart,
+.MPart .chart,
+.MPartStack .chart,
+.MPartStack.active .chart,
+.MPartStack .MPart .chart,
+.MPartStack.active .MPart .chart {
+    background-color: #202630;
+    axis-color: #AEB9C7;
+    grid-color: #3A4652;
+    highlight-color: #F0D294;
+    measurement-color: #E8BF69;
+}
+
+.chart > *,
+.chart > * > *,
+.MPart .chart *,
+.MPartStack .chart *,
+.MPartStack .MPart .chart *,
+.MPartStack.active .MPart .chart * {
+    background-color: #202630;
+}
+
 /* END MONTECRISTO CAPITAL EDITION */
