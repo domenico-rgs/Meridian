@@ -27,7 +27,6 @@ import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.graphics.FontData;
 import org.eclipse.swt.graphics.GC;
-import org.eclipse.swt.graphics.Image;
 import org.eclipse.swt.graphics.Point;
 import org.eclipse.swt.graphics.Rectangle;
 import org.eclipse.swt.layout.FormAttachment;
@@ -38,7 +37,6 @@ import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Menu;
 
-import name.abuchen.portfolio.ui.Images;
 import name.abuchen.portfolio.ui.UIConstants;
 import name.abuchen.portfolio.ui.util.Colors;
 
@@ -52,7 +50,7 @@ public final class Sidebar<I> extends Composite
 
         String getLabel(I item);
 
-        Optional<Images> getImage(I item);
+        SidebarIcon getIcon(I item);
 
         void select(I item);
 
@@ -325,7 +323,7 @@ public final class Sidebar<I> extends Composite
 
         private int indent;
 
-        private Image image;
+        private final SidebarIcon icon;
         private Menu contextMenu;
         private Menu actionMenu;
 
@@ -337,9 +335,7 @@ public final class Sidebar<I> extends Composite
             this.part = part;
             this.subject = Objects.requireNonNull(subject);
 
-            this.image = model.getImage(subject).map(Images::image).orElse(null);
-            if (this.image == null && model.getActionMenu(subject) != null)
-                this.image = Images.PLUS.image();
+            this.icon = model.getIcon(subject);
 
             addDisposeListener(Entry.this::handleDispose);
             addPaintListener(Entry.this::handlePaint);
@@ -402,16 +398,9 @@ public final class Sidebar<I> extends Composite
                 var action = model.getActionMenu(subject);
                 if (action != null)
                 {
-                    boolean doIt = true;
-
-                    if (image != null)
-                    {
-                        Rectangle clientArea = getClientArea();
-                        Rectangle imgBounds = image.getBounds();
-
-                        doIt = (event.x >= clientArea.width - imgBounds.width - MARGIN_X)
-                                        && (event.x <= clientArea.width - MARGIN_X);
-                    }
+                    Rectangle clientArea = getClientArea();
+                    boolean doIt = (event.x >= clientArea.width - SidebarIcon.SIZE - MARGIN_X)
+                                    && (event.x <= clientArea.width - MARGIN_X);
 
                     if (doIt)
                     {
@@ -438,6 +427,9 @@ public final class Sidebar<I> extends Composite
                 gc.dispose();
                 height = Math.max(height, extent.y);
             }
+
+            if (icon != null || model.getActionMenu(subject) != null)
+                height = Math.max(height, SidebarIcon.SIZE);
 
             return new Point(wHint, height + (2 * MARGIN_Y));
         }
@@ -483,22 +475,18 @@ public final class Sidebar<I> extends Composite
             int x = bounds.x + MARGIN_X + indent;
             int width = bounds.width;
 
-            if (image != null)
-            {
-                Rectangle imgBounds = image.getBounds();
-                // center image relative to text
-                int offset = (imgBounds.height - gc.stringExtent(label).y) / 2;
+            int iconY = bounds.y + (bounds.height - SidebarIcon.SIZE) / 2;
 
-                if (indent == 0)
-                {
-                    gc.drawImage(image, bounds.width - imgBounds.width - MARGIN_X, bounds.y + MARGIN_Y - offset);
-                    width = width - imgBounds.width - MARGIN_X - 1;
-                }
-                else
-                {
-                    gc.drawImage(image, x, bounds.y + MARGIN_Y - offset);
-                    x += imgBounds.width + 5;
-                }
+            if (icon != null)
+            {
+                icon.draw(gc, x, iconY);
+                x += SidebarIcon.SIZE + 5;
+            }
+
+            if (model.getActionMenu(subject) != null)
+            {
+                SidebarIcon.ADD.draw(gc, bounds.width - SidebarIcon.SIZE - MARGIN_X, iconY);
+                width -= SidebarIcon.SIZE + MARGIN_X + 1;
             }
 
             gc.setClipping(new Rectangle(bounds.x, bounds.y, width, bounds.height));

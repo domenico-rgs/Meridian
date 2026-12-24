@@ -1,7 +1,6 @@
 package name.abuchen.portfolio.ui.editor;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Stream;
 
 import org.eclipse.swt.SWT;
@@ -16,7 +15,6 @@ import org.eclipse.swt.widgets.Control;
 
 import name.abuchen.portfolio.model.Security;
 import name.abuchen.portfolio.model.Watchlist;
-import name.abuchen.portfolio.ui.Images;
 import name.abuchen.portfolio.ui.dnd.ImportFromFileDropAdapter;
 import name.abuchen.portfolio.ui.dnd.SecurityTransfer;
 import name.abuchen.portfolio.ui.editor.Navigation.Item;
@@ -57,9 +55,9 @@ import name.abuchen.portfolio.ui.views.SecurityListView;
             }
 
             @Override
-            public Optional<Images> getImage(Item item)
+            public SidebarIcon getIcon(Item item)
             {
-                return Optional.ofNullable(item.getImage());
+                return SidebarIcon.forItem(item);
             }
 
             @Override
